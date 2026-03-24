@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ruby"
+  short_description: "General Ruby guidance for shared baseline"
+  default_prompt: "Use $ruby for general Ruby guidance, object design, idiomatic APIs, packaging conventions, exception handling, and baseline validation practices."
