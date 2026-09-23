@@ -17,7 +17,7 @@ Load only the references that matter for the task:
 5. Read `references/tooling-and-validation.md` for dependencies, linting, formatting, and test expectations.
 6. Read `references/sources.md` when Ruby technical decisions depend on external references, stdlib behavior, packaging rules, or current release support.
 7. If framework-specific behavior is central to the task, treat the relevant specialist skill or project guidance as the source of truth and use this skill only for residual baseline Ruby questions.
-8. If source selection, policy guidance, or general engineering tradeoffs are central to the task, pair this skill with `coding-standards`.
+8. If source selection, policy guidance, or general engineering tradeoffs are central to the task, pair this skill with `baseline:standards`.
 
 ## References
 
