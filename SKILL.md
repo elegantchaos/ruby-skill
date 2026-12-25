@@ -8,22 +8,34 @@ description: Applies general Ruby guidance outside framework-specific specialist
 Use this skill for baseline Ruby guidance that sits below framework-specific specialist skills.
 It covers Ruby version expectations, object and file organization, idiomatic language usage, error handling, packaging, and validation.
 
-Load only the references that matter for the task:
+## Required References
 
-1. Read `references/toolchain.md` for Ruby version, Bundler, and packaging expectations.
-2. Read `references/organization.md` for file layout, object boundaries, and dependency structure.
-3. Read `references/language.md` for idiomatic Ruby APIs, blocks, collections, and method design.
-4. Read `references/errors-and-concurrency.md` for exceptions, cleanup, and concurrency boundaries.
-5. Read `references/tooling-and-validation.md` for dependencies, linting, formatting, and test expectations.
-6. Read `references/sources.md` when Ruby technical decisions depend on external references, stdlib behavior, packaging rules, or current release support.
-7. If framework-specific behavior is central to the task, treat the relevant specialist skill or project guidance as the source of truth and use this skill only for residual baseline Ruby questions.
-8. If source selection, policy guidance, or general engineering tradeoffs are central to the task, pair this skill with `baseline:standards`.
+Read these before writing, changing, or reviewing Ruby code:
 
-## References
+- `references/organization.md`: file layout, object boundaries, and dependency structure.
+- `references/language.md`: idiomatic Ruby language and API guidance.
+- `references/errors-and-concurrency.md`: exceptions, cleanup, and concurrency boundaries.
+- `references/tooling-and-validation.md`: dependency management, linting, formatting, and tests.
 
-- `references/toolchain.md` - Ruby version, Bundler, and packaging expectations.
-- `references/organization.md` - file layout, object boundaries, and dependency structure.
-- `references/language.md` - idiomatic Ruby language and API guidance.
-- `references/errors-and-concurrency.md` - exceptions, cleanup, and concurrency boundaries.
-- `references/tooling-and-validation.md` - dependency management, linting, formatting, and tests.
-- `references/sources.md` - primary Ruby, Bundler, and RubyGems sources.
+## Further References
+
+Read these when the task touches their topic:
+
+- `references/toolchain.md`: Ruby version, Bundler, and packaging expectations.
+- `references/sources.md`: primary Ruby, Bundler, and RubyGems sources, for technical decisions that depend on external references, stdlib behavior, packaging rules, or current release support.
+
+If framework-specific behavior is central to the task, treat the relevant specialist skill or project guidance as the source of truth and use this skill only for residual baseline Ruby questions. If source selection, policy guidance, or general engineering tradeoffs are central to the task, pair this skill with `baseline:standards`.
+
+## Checklist
+
+Check every changed Ruby file before reporting work complete:
+
+- Objects have narrow responsibilities, and collaborators are injected instead of reached through globals, constants or singletons.
+- Constant names match file paths and namespaces.
+- Methods that change state or cause side effects are easy to identify and separate from queries.
+- Domain concepts use small value objects instead of loose hashes or positional arrays.
+- `rescue` names specific errors, covers the smallest useful unit of work, and never continues silently. Cleanup that must always run is in `ensure`.
+- External input is validated and normalized where it enters the code.
+- No new monkey-patching or metaprogramming without a clear, contained reason.
+- Behavior changes have tests, and the project's tests and linter have run through its own entry points or Bundler.
+- New gems remove meaningful complexity or add something the standard library lacks.
